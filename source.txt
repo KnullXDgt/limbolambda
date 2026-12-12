@@ -104,7 +104,7 @@ function Limbo:PromptKey(config)
         local copied=type(copy)=="function" and pcall(copy,url)
         view:SetStatus(copied and "Link copied to clipboard." or url,false)
     end
-    for i,item in ipairs({{"GetKey","Get a key",config.GetKeyURL or "https://limbohub.my.id/get-key"},{"Discord","Discord",config.DiscordURL or "https://discord.gg/GtDHsXGJ4g"},{"Website","Website",config.WebsiteURL or "https://limbohub.my.id"}}) do
+    for i,item in ipairs({{"GetKey","Get a key",config.GetKeyURL or "https://limbohub.web.id/get-key"},{"Discord","Discord",config.DiscordURL or "https://discord.gg/GtDHsXGJ4g"},{"Website","Website",config.WebsiteURL or "https://limbohub.web.id"}}) do
         local b=make("TextButton",{Name=item[1],Text=item[2],TextSize=14,FontFace=font,TextColor3=Color3.fromRGB(202,212,227),AutoButtonColor=true,BackgroundColor3=Color3.fromRGB(38,46,61),BorderSizePixel=0,Position=UDim2.fromOffset(20+(i-1)*139,296),Size=UDim2.fromOffset(130,30)},card); rounded(b,8)
         b.Activated:Connect(function() copyUrl(item[3]) end)
         table.insert(links,b)
@@ -130,8 +130,8 @@ local BASE_W,BASE_H=1040,600
 local MIN_SCALE=.4
 local MIN_ZOOM=.1
 local MIN_TEXT_PIXELS=12
-local LOGO=config.Logo or "rbxassetid://80136234982465"
-local RESTORE_LOGO=config.RestoreLogo or "rbxassetid://84433189679664"
+local LOGO=config.Logo or "rbxassetid://129794097074792"
+local RESTORE_LOGO=config.RestoreLogo or "rbxassetid://94719014799328"
 local GAME_NAME=config.Subtitle or "NAMA GAME"
 local BRAND_NAME=config.Title or "LIMBO HUB"
 local MODE_TAB=config.ModeTab or "Eggs"
@@ -290,7 +290,7 @@ local toast=box(overlay,"Toast",C.card); toast.Visible=false; toast.ZIndex=200; 
 toast.AnchorPoint=Vector2.new(1,1); toast.Position=UDim2.new(1,-16,1,-40); toast.Size=UDim2.fromOffset(360,84); toast.AutomaticSize=Enum.AutomaticSize.Y
 make("UIPadding",{PaddingBottom=UDim.new(0,14)},toast)
 local toastScale=make("UIScale",{Scale=1},toast)
-make("ImageLabel",{Name="Logo",Image=LOGO,BackgroundTransparency=1,ScaleType=Enum.ScaleType.Fit,Position=UDim2.fromOffset(16,16),Size=UDim2.fromOffset(44,44)},toast)
+make("ImageLabel",{Name="Logo",Image="rbxassetid://80136234982465",BackgroundTransparency=1,ScaleType=Enum.ScaleType.Fit,Position=UDim2.fromOffset(16,16),Size=UDim2.fromOffset(44,44)},toast)
 local toastTitle=text(toast,"Title",BRAND_NAME,16,C.text,true); place(toastTitle,76,12,268,24)
 local toastText=text(toast,"Message","",15,C.muted); toastText.TextWrapped=true; toastText.TextYAlignment=Enum.TextYAlignment.Top; toastText.Position=UDim2.fromOffset(76,39); toastText.Size=UDim2.new(1,-92,0,0); toastText.AutomaticSize=Enum.AutomaticSize.Y
 textRuns[toastTitle]=nil; textRuns[toastText]=nil
